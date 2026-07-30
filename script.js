@@ -6,6 +6,7 @@ toggle.addEventListener('click', () => {
   links.classList.toggle('open');
 });
 
+// Close on nav link click (mobile)
 links.querySelectorAll('a').forEach(a => {
   a.addEventListener('click', () => links.classList.remove('open'));
 });
@@ -14,33 +15,21 @@ links.querySelectorAll('a').forEach(a => {
 const name      = "Khairul Athallah";
 const container = document.getElementById('heroName');
 
+// Split into letters, preserve space
 const fragment = document.createDocumentFragment();
-let letterIndex = 0;
-
-// Wrap each WORD in its own span (white-space:nowrap via CSS)
-// so line breaks only happen between words, never inside a word
-name.split(' ').forEach((word, wIndex, arr) => {
-  const wordSpan = document.createElement('span');
-  wordSpan.className = 'word';
-
-  word.split('').forEach((char) => {
-    const span = document.createElement('span');
-    span.className = 'letter';
-    span.textContent = char;
-    const delay = 0.4 + letterIndex * 0.045;
-    span.style.animation = `fadeUp 0.45s ${delay}s cubic-bezier(.22,.68,0,1.2) forwards`;
-    wordSpan.appendChild(span);
-    letterIndex++;
-  });
-
-  fragment.appendChild(wordSpan);
-
-  // Add space between words (not after last word)
-  if (wIndex < arr.length - 1) {
+name.split('').forEach((char, i) => {
+  if (char === ' ') {
     const sp = document.createElement('span');
     sp.className = 'space';
     fragment.appendChild(sp);
-    letterIndex++;
+  } else {
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = char;
+    // Stagger: start at 0.4s, each letter 0.045s apart
+    const delay = 0.4 + i * 0.045;
+    span.style.animation = `fadeUp 0.45s ${delay}s cubic-bezier(.22,.68,0,1.2) forwards`;
+    fragment.appendChild(span);
   }
 });
 
